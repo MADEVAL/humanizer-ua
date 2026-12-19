@@ -2,6 +2,10 @@
 
 Усі помітні зміни Humanizer-UA задокументовані тут. Формат - [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), версії - [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- **Самодостатність.** `SKILL.md` більше не посилається на інший скіл для інших мов; межа «лише українська» лишилася.
+
 ## [1.4.1] - 2026-11-07
 
 - **Інсталятор.** `install.py` копіює `LICENSE` у встановлений скіл і враховує його в `--check`.
