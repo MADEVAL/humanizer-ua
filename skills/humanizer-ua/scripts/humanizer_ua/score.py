@@ -262,7 +262,7 @@ def format_report(report: dict, quiet: bool = False, verbose: bool = False) -> s
         head,
         *_summary_lines(report),
         f"  слів: {report['words']}",
-        f"  покриття: {len(MARKERS)} із 80 маркерів + {len(HARD_BANS)} заборон",
+        f"  покриття: {len(MARKERS)} із 80 маркерів + {len(HARD_BANS)} заборони",
     ]
 
     limit = None if verbose else 60

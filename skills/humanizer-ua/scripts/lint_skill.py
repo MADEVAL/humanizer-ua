@@ -119,9 +119,9 @@ def check_catalog() -> None:
 def check_hard_bans() -> None:
     text = read(SKILL / "references" / "hard-bans.md")
     ids = re.findall(r"\*\*(HB[0-9]{2})\*\*", text)
-    expected = [f"HB{number:02d}" for number in range(1, 31)]
+    expected = [f"HB{number:02d}" for number in range(1, 33)]
     if ids != expected:
-        fail(f"hard-bans: ID {ids[:5]}... не збігаються з HB01–HB30")
+        fail(f"hard-bans: ID {ids[:5]}... не збігаються з HB01–HB32")
 
 
 def check_rules() -> None:

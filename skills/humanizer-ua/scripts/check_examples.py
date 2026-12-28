@@ -79,8 +79,8 @@ def main() -> int:
         errors.append("catalog.md: не 80 маркерів")
 
     hard = (SKILL / "references" / "hard-bans.md").read_text(encoding="utf-8")
-    if len(re.findall(r"\*\*HB[0-9]{2}\*\*", hard)) != 30:
-        errors.append("hard-bans.md: не 30 заборон")
+    if len(re.findall(r"\*\*HB[0-9]{2}\*\*", hard)) != 32:
+        errors.append("hard-bans.md: не 32 заборони")
     if len(re.findall(r"\*\*N[0-9]{2}\*\*", hard)) != 16:
         errors.append("hard-bans.md: не 16 нормативних правил")
 

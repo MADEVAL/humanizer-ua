@@ -46,6 +46,8 @@ POSITIVE_HARD = {
     "HB28": "В силу обставин це працює.",
     "HB29": "З точки зору клієнта це працює.",
     "HB30": "На сьогоднішній день це працює.",
+    "HB31": "У сучасному швидкоплинному цифровому ландшафті це працює.",
+    "HB32": "Технологія революціонізувала галузь.",
 }
 
 POSITIVE_MARKERS = {
@@ -156,6 +158,48 @@ class RuleCoverageTests(unittest.TestCase):
         )
         self.assertEqual(ids(text), set())
 
+    def test_apostrophe_forms_are_not_flagged(self) -> None:
+        """«З'являється» - не канцелярське «являється»."""
+        for text in (
+            "Кнопка з'являється після збереження.",
+            "Кнопка з’являється після збереження.",
+            "Кнопка зʼявляється після збереження.",
+            "Помилка виявляється у звіті.",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn("HB05", ids(text))
+        self.assertIn("HB05", ids("Це являється проблемою."))
+
+    def test_digital_landscape_variants(self) -> None:
+        for text in (
+            "У цифрову епоху бізнес змінюється.",
+            "У світі, що стрімко розвивається, потрібен план.",
+            "В мінливому світі потрібен план.",
+        ):
+            with self.subTest(text=text):
+                self.assertIn("HB31", ids(text))
+        for text in (
+            "Гірський ландшафт змінила повінь.",
+            "У сучасному середовищі розробки є налагоджувач.",
+            "У сучасному світі це працює.",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn("HB31", ids(text))
+
+    def test_seamless_literal_meaning_is_not_flagged(self) -> None:
+        for text in (
+            "Сервіс дає безшовний користувацький досвід.",
+            "Оновлення докорінно змінило роботу.",
+        ):
+            with self.subTest(text=text):
+                self.assertIn("HB32", ids(text))
+        for text in (
+            "Завод випускає безшовні труби.",
+            "Художник намалював безшовну текстуру.",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn("HB32", ids(text))
+
     def test_genre_exemptions(self) -> None:
         cases = [
             ("Даний закон регулює відносини.", "academic", "HB04"),
@@ -164,6 +208,8 @@ class RuleCoverageTests(unittest.TestCase):
             ("Це високо-якісний продукт.", "docs", "D8"),
             ("Вона і він прийшли.", "docs", "G1"),
             ("У цій статті ми розглянемо метод.", "academic", "A9"),
+            ("У цифрову епоху архіви змінилися.", "academic", "HB31"),
+            ("Подорож докорінно змінила героя.", "fiction", "HB32"),
         ]
         for text, genre, rule_id in cases:
             with self.subTest(rule=rule_id, genre=genre):
